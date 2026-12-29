@@ -1,0 +1,28 @@
+name: Daily Windows 11 Pro reminder
+
+on:
+  schedule:
+    # Italy is UTC+1 in winter and UTC+2 in summer.
+    # Run at both UTC hours; the script sends only at 11:00 Europe/Rome.
+    - cron: "0 9,10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send Telegram reminder at 11:00 Italy time
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: python scripts/send_reminder.py
