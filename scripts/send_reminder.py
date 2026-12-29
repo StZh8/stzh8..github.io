@@ -84,28 +84,27 @@ def main() -> int:
 
     message = MESSAGES[now.timetuple().tm_yday % len(MESSAGES)]
     try:
-        telegram(token, "sendWidget", {
+        telegram(token, "sendMessage", {
             "chat_id": chat_id,
-            "html": WIDGET_HTML,
-            "height": 330,
-            "chat_data": json.dumps({"delays": 0, "completed": False}),
-            "allow_queries": True,
-            "caption": (
-                "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\n"
-                "<i>Bollettino dell'Unità anti-procrastinazione</i>\n\n"
-                f"{message}"
+            "text": (
+                "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\\n"
+                "<i>Rapporto giornaliero dell'Unità anti-procrastinazione</i>\\n\\n"
+                f"{message}\\n\\n"
+                "🛒 La missione continua. Windows 11 Pro non si comprerà da solo. Purtroppo."
             ),
             "parse_mode": "HTML",
+            "reply_markup": {
+                "inline_keyboard": [
+                    [{"text": "🛒 BASTA RINVII — ACQUISTA", "url": PRODUCT_URL}],
+                    [{"text": "🕵️ APRI LA MISSIONE INTERATTIVA", "web_app": {"url": APP_URL}}],
+                ]
+            },
         })
-        print(f"Interactive mission widget sent at {now:%Y-%m-%d %H:%M %Z}.")
+        print(f"Reminder sent at {now:%Y-%m-%d %H:%M %Z}.")
     except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError) as exc:
-        print(f"HTML widget send failed; using classic message fallback: {exc}", file=sys.stderr)
-        try:
-            fallback_message(token, chat_id, message)
-            print("Classic reminder sent successfully.")
-        except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError) as fallback_exc:
-            print(f"Could not send Telegram reminder: {fallback_exc}", file=sys.stderr)
-            return 1
+        print(f"Could not send Telegram reminder: {exc}", file=sys.stderr)
+        return 1
+
     return 0
 
 if __name__ == "__main__":
