@@ -75,29 +75,16 @@ function isStart(text: string): boolean {
   return /^\/(start|widget)(?:@[A-Za-z0-9_]+)?(?:\s|$)/i.test(text.trim());
 }
 
-async function sendMissionWidget(env: Env, chatId: number) {
-  try {
-    await telegram(env, "sendWidget", {
-      chat_id: chatId, html: WIDGET_HTML,
-      chat_data: JSON.stringify({ delays: 0, completed: false }),
-      allow_queries: true,
-      caption: "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b> · Il centro di comando è operativo.",
-      parse_mode: "HTML",
-    });
-  } catch (error) {
-    const detail = error instanceof Error ? error.message : String(error);
-    console.error("sendWidget failed; using Mini App fallback:", detail);
-    const safeDetail = detail.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").slice(0, 220);
-    await telegram(env, "sendMessage", {
-      chat_id: chatId,
-      text: "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\n\nIl widget non è stato accettato da Telegram. Il dossier classico resta operativo.\n\n<b>Dettaglio tecnico:</b> " + safeDetail,
-      parse_mode: "HTML",
-      reply_markup: { inline_keyboard: [
-        [{ text: "🕵️ APRI LA MISSIONE INTERATTIVA", web_app: { url: APP_URL } }],
-        [{ text: "🛒 BASTA RINVII — ACQUISTA", url: PRODUCT_URL }],
-      ] },
-    });
-  }
+async function sendMissionMessage(env: Env, chatId: number) {
+  await telegram(env, "sendMessage", {
+    chat_id: chatId,
+    text: "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\n\nIl centro di comando HTML è temporaneamente sotto sequestro da parte di Telegram. Gli agenti possono comunque continuare la missione dal dossier interattivo.",
+    parse_mode: "HTML",
+    reply_markup: { inline_keyboard: [
+      [{ text: "🕵️ APRI LA MISSIONE INTERATTIVA", web_app: { url: APP_URL } }],
+      [{ text: "🛒 BASTA RINVII — ACQUISTA", url: PRODUCT_URL }],
+    ] },
+  });
 }
 
 async function handleWidgetQuery(update: any, env: Env) {
@@ -150,7 +137,7 @@ export default {
       if (!chatId || !text) return new Response("OK");
 
       if (isStart(text)) {
-        await sendMissionWidget(env, chatId);
+        await sendMissionMessage(env, chatId);
       } else if (/^\/(help|aiuto)(?:@[A-Za-z0-9_]+)?$/i.test(text.trim())) {
         await telegram(env, "sendMessage", {
           chat_id: chatId,
