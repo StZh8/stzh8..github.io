@@ -1,6 +1,11 @@
 name: Deploy Telegram command handler
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+      - '.github/workflows/deploy-telegram-worker.yml'
   workflow_dispatch:
 
 permissions:
