@@ -78,7 +78,7 @@ function isStart(text: string): boolean {
 async function sendMissionMessage(env: Env, chatId: number) {
   await telegram(env, "sendMessage", {
     chat_id: chatId,
-    text: "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\n\n🚨 <b>COMUNICAZIONE RISERVATA</b>\n\nIl centro di comando è stato temporaneamente chiuso da Telegram per… motivi che neanche l’ufficio reclami riesce a comprendere.\n\nGli agenti sospettano un complotto ai danni della produttività. La direzione, invece, sospetta che tu stia solo cercando un’altra scusa per rimandare l’acquisto.\n\nLa missione resta aperta. Windows 11 Pro non si comprerà da solo. Purtroppo.",
+    text: "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\n\n📁 <b>RAPPORTO RISERVATO DELL'UNITÀ ANTI-PROCRASTINAZIONE</b>\n\nÈ passato un altro giorno. Windows 11 Pro continua a non essere acquistato.\n\nLa direzione ha esaminato le tue giustificazioni:\n• «Lo compro domani» — già sentita.\n• «Aspetto un'offerta» — sospetto.\n• «Prima devo pensarci» — procrastinazione aggravata.\n\n📌 <b>Conclusione:</b> il budget è pronto, il pulsante è pronto. Manca solo un piccolo dettaglio: tu.\n\n🛒 La missione continua. Windows 11 Pro non si comprerà da solo. Purtroppo.",
     parse_mode: "HTML",
     reply_markup: { inline_keyboard: [
       [{ text: "🕵️ APRI LA MISSIONE INTERATTIVA", web_app: { url: APP_URL } }],
@@ -141,7 +141,7 @@ export default {
       } else if (/^\/(help|aiuto)(?:@[A-Za-z0-9_]+)?$/i.test(text.trim())) {
         await telegram(env, "sendMessage", {
           chat_id: chatId,
-          text: "📁 <b>Ufficio informazioni</b>\n\n/start — apre il dossier interattivo.\n/widget — invia nuovamente il dossier.\n\nPer acquistare Windows 11 Pro, usa il pulsante qui sotto. Il reparto scuse è già al completo.",
+          text: "📁 <b>Ufficio informazioni</b>\n\n/start — apre il dossier della missione.\n/help — mostra queste informazioni.\n\nPer acquistare Windows 11 Pro, usa il pulsante qui sotto.",
           parse_mode: "HTML",
         });
       }
