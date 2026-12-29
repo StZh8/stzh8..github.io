@@ -47,6 +47,7 @@ jobs:
             echo "::error::Could not detect the deployed workers.dev URL from Wrangler output."
             exit 1
           fi
+          export WORKER_URL
 
           curl --fail-with-body --silent --show-error \
             -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setWebhook" \
