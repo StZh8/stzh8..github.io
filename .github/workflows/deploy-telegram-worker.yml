@@ -50,7 +50,8 @@ jobs:
           printf '%s' "$TELEGRAM_BOT_TOKEN" | wrangler secret put TELEGRAM_BOT_TOKEN --config worker/wrangler.toml
           printf '%s' "$TELEGRAM_WEBHOOK_SECRET" | wrangler secret put TELEGRAM_WEBHOOK_SECRET --config worker/wrangler.toml
 
-          curl --fail-with-body --silent --show-error \
+          WEBHOOK_RESPONSE="$(curl --fail-with-body --silent --show-error \
             -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setWebhook" \
             -H "Content-Type: application/json" \
-            --data "$(python -c 'import json,os; print(json.dumps({\"url\":os.environ[\"WORKER_URL\"]+\"/telegram\",\"secret_token\":os.environ[\"TELEGRAM_WEBHOOK_SECRET\"],\"drop_pending_updates\":True}))')"
+            --data "$(python -c 'import json,os; print(json.dumps({\"url\":os.environ[\"WORKER_URL\"]+\"/telegram\",\"secret_token\":os.environ[\"TELEGRAM_WEBHOOK_SECRET\"],\"drop_pending_updates\":True}))')")"
+          echo "$WEBHOOK_RESPONSE" | python -c 'import json,sys; data=json.load(sys.stdin); print(data.get("description", "Telegram webhook registered.") if data.get("ok") else "Telegram rejected webhook registration."); sys.exit(0 if data.get("ok") else 1)'
