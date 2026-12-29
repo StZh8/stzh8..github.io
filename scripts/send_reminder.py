@@ -52,7 +52,7 @@ def main() -> int:
         "reply_markup": {
             "inline_keyboard": [
                 [{"text": "🛒 BASTA RINVII — ACQUISTA", "url": PRODUCT_URL}],
-                [{"text": "🕵️ CONSULTA IL DOSSIER", "url": APP_URL}],
+                [{"text": "🕵️ APRI LA MISSIONE INTERATTIVA", "web_app": {"url": APP_URL}}],
             ]
         },
         "disable_web_page_preview": False,
