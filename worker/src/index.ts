@@ -78,17 +78,19 @@ function isStart(text: string): boolean {
 async function sendMissionWidget(env: Env, chatId: number) {
   try {
     await telegram(env, "sendWidget", {
-      chat_id: chatId, html: WIDGET_HTML, height: 330,
+      chat_id: chatId, html: WIDGET_HTML,
       chat_data: JSON.stringify({ delays: 0, completed: false }),
       allow_queries: true,
       caption: "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b> · Il centro di comando è operativo.",
       parse_mode: "HTML",
     });
   } catch (error) {
-    console.error("HTML widget unavailable; using Mini App fallback", error);
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error("sendWidget failed; using Mini App fallback:", detail);
+    const safeDetail = detail.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").slice(0, 220);
     await telegram(env, "sendMessage", {
       chat_id: chatId,
-      text: "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\n\nIl widget non è disponibile in questo client. Il dossier classico resta operativo.",
+      text: "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\n\nIl widget non è stato accettato da Telegram. Il dossier classico resta operativo.\n\n<b>Dettaglio tecnico:</b> " + safeDetail,
       parse_mode: "HTML",
       reply_markup: { inline_keyboard: [
         [{ text: "🕵️ APRI LA MISSIONE INTERATTIVA", web_app: { url: APP_URL } }],
