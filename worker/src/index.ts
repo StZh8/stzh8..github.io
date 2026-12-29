@@ -72,7 +72,7 @@ async function telegram(env: Env, method: string, payload: unknown): Promise<any
 }
 
 function isStart(text: string): boolean {
-  return /^\/(start|widget)(?:@[A-Za-z0-9_]+)?(?:\s|$)/i.test(text.trim());
+  return /^\/start(?:@[A-Za-z0-9_]+)?(?:\s|$)/i.test(text.trim());
 }
 
 async function sendMissionMessage(env: Env, chatId: number) {
