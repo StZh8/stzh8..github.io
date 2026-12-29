@@ -10,6 +10,21 @@ ROME = ZoneInfo("Europe/Rome")
 PRODUCT_URL = "https://www.microsoft.com/it-it/d/windows-11-pro/dg7gmgf0d8h4"
 APP_URL = "https://stzh8.github.io/stzh8..github.io/"
 
+MESSAGES = [
+    "Gli esperti confermano: rimandare l'acquisto non installa Windows da solo. Abbiamo verificato.",
+    "Ultim'ora: Windows 11 Pro è ancora disponibile. Anche la tua capacità di rimandare, a quanto pare.",
+    "Non vogliamo metterti fretta. Però sono passati abbastanza caffè.",
+    "La pratica è ancora sulla scrivania. La scrivania chiede aggiornamenti.",
+    "Un piccolo clic per te, un grande passo per la produttività. O almeno per questa storia.",
+    "Il reparto pazienza comunica: nessuna novità. Il reparto ironia è operativo.",
+    "Puoi continuare a pensarci. Oppure risolvere la questione in meno tempo di una pausa caffè.",
+    "Windows 11 Pro non busserà alla porta. Abbiamo controllato.",
+    "Il mistero del secolo: perché è ancora da comprare? La soluzione è sorprendentemente semplice.",
+    "Non è un ultimatum. È un promemoria con una certa personalità.",
+    "La procrastinazione è un'arte. Ma oggi potresti dedicarti a un hobby diverso.",
+    "Il tuo futuro Windows ti manda un saluto. E un link."
+]
+
 def main() -> int:
     now = datetime.now(ROME)
     force = os.getenv("FORCE_SEND", "").lower() == "true"
@@ -23,10 +38,12 @@ def main() -> int:
         print("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID GitHub Actions secret.", file=sys.stderr)
         return 1
 
+    message = MESSAGES[now.timetuple().tm_yday % len(MESSAGES)]
     text = (
-        "🔔 <b>Promemoria quotidiano</b>\n\n"
-        "Non dimenticare di acquistare <b>Windows 11 Pro</b>!\n"
-        "Completa l'acquisto tramite il Microsoft Store ufficiale."
+        "🕵️ <b>OPERAZIONE WINDOWS 11 PRO</b>\n"
+        "<i>Bollettino ufficiale dell'Unità anti-procrastinazione</i>\n\n"
+        f"{message}\n\n"
+        "La missione è ancora aperta. Il pulsante blu è lì per un motivo."
     )
     payload = {
         "chat_id": chat_id,
@@ -34,8 +51,8 @@ def main() -> int:
         "parse_mode": "HTML",
         "reply_markup": {
             "inline_keyboard": [
-                [{"text": "🛒 ACQUISTA ORA — MICROSOFT STORE", "url": PRODUCT_URL}],
-                [{"text": "📱 Apri il promemoria", "url": APP_URL}],
+                [{"text": "🛒 BASTA RINVII — ACQUISTA", "url": PRODUCT_URL}],
+                [{"text": "🕵️ CONSULTA IL DOSSIER", "url": APP_URL}],
             ]
         },
         "disable_web_page_preview": False,
@@ -52,7 +69,7 @@ def main() -> int:
         if not result.get("ok"):
             print(f"Telegram API error: {result}", file=sys.stderr)
             return 1
-        print(f"Reminder sent successfully at {now:%Y-%m-%d %H:%M %Z}.")
+        print(f"Mission reminder sent successfully at {now:%Y-%m-%d %H:%M %Z}.")
         return 0
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         print(f"Could not send Telegram reminder: {exc}", file=sys.stderr)
