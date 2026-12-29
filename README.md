@@ -26,3 +26,14 @@ Da **Actions → Daily Windows 11 Pro reminder → Run workflow** puoi avviare u
 ## Nota
 
 La pagina Mini App è statica. Il pulsante di acquisto apre direttamente il prodotto sul Microsoft Store. Per interrompere automaticamente i promemoria tramite un pulsante nell'app servirà aggiungere un endpoint sicuro o un flusso bot che salvi lo stato di acquisto.
+## Telegram HTML Widget
+
+Il bot usa `sendWidget` (Bot API 10.4) per mostrare il pannello **CENTRO DI COMANDO** direttamente nella chat privata. I pulsanti inviano `widget_query`; il Worker risponde con `answerWidgetQuery` e aggiorna i dati del singolo messaggio con `editMessageWidgetData`.
+
+- `/start` invia il widget; `/widget` ne invia una nuova istanza.
+- `RIMANDA ANCORA` aggiorna il contatore nel widget.
+- `MISSIONE COMPIUTA` richiede una seconda conferma e marca quel widget come completato.
+- Se il client Telegram o l'API non supporta l'invio del widget, il bot ripiega sul messaggio con i pulsanti Mini App e Microsoft Store.
+- I widget sono attualmente inviati in chat private; Telegram protegge automaticamente il loro contenuto da inoltro.
+
+**Limite attuale:** lo stato viene salvato nei dati del singolo messaggio-widget. Non è ancora uno stato globale condiviso tra tutte le notifiche; quindi completare una missione in un widget non interrompe automaticamente i promemoria dei giorni successivi. La Mini App mantiene ancora il proprio stato locale.
