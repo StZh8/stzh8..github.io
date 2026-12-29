@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 ROME = ZoneInfo("Europe/Rome")
 PRODUCT_URL = "https://www.microsoft.com/it-it/d/windows-11-pro/dg7gmgf0d8h4"
-APP_URL = "https://stzh8.github.io/"
+APP_URL = "https://stzh8.github.io/stzh8..github.io/"
 
 def main() -> int:
     now = datetime.now(ROME)
