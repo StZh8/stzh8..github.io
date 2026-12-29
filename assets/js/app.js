@@ -55,7 +55,7 @@
   }
 
   function render() {
-    const progress = state.completed ? 100 : Math.min(99, 99 - state.delays * 3);
+    const progress = state.completed ? 100 : Math.min(100, 99 + state.delays);
     if (progressValue) progressValue.textContent = state.completed ? "100%" : progress + "%";
     if (progressBar) progressBar.style.width = progress + "%";
     if (status) {
