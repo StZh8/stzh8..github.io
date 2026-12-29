@@ -55,7 +55,7 @@ footer{text-align:center;padding:20px 8px 0;color:#687b98;font-size:9px;letter-s
 .progress-track span{display:block;width:99%;height:100%;border-radius:20px;background:linear-gradient(90deg,#e7a94b,#f0d17b);box-shadow:0 0 15px #e7a94b66;transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .interaction-message{min-height:42px;margin:15px 0 17px;color:#c3cee0;font-size:12px;line-height:1.6}
 .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.action-button{min-height:48px;padding:10px 9px;border:1px solid transparent;border-radius:12px;font:800 10px/1.35 inherit;letter-spacing:.025em;cursor:pointer;transition:transform .15s,filter .15s,border-color .15s}
+.action-button{min-height:48px;padding:10px 9px;border:1px solid transparent;border-radius:12px;font-family:inherit;font-size:10px;font-weight:800;line-height:1.35;letter-spacing:.025em;cursor:pointer;transition:transform .15s,filter .15s,border-color .15s}
 .action-button:active{transform:scale(.97);filter:brightness(.9)}
 .action-button.secondary{background:#ffffff0b;border-color:#ffffff20;color:#dce6f6}
 .action-button.success{background:#123d35;border-color:#4bc69a55;color:#8de2bd}
