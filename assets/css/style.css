@@ -42,3 +42,27 @@ h1 em{font-style:normal;color:#63baff}
 .bottom-note p{margin:6px 0 0;color:#aab8cc;font-size:11px;line-height:1.55}
 footer{text-align:center;padding:20px 8px 0;color:#687b98;font-size:9px;letter-spacing:.04em}
 @media(min-width:600px){.app{padding-top:30px}.hero{padding-top:40px;padding-bottom:32px}}
+
+/* Interactive mission control */
+.interactive-card{margin-top:14px;padding:21px;border:1px solid #65baff35;border-radius:22px;background:linear-gradient(145deg,#14243d,#101827);box-shadow:0 18px 45px #0003;overflow:hidden}
+.interactive-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.interactive-heading h2{margin:6px 0 0;font-size:18px;letter-spacing:-.03em}
+.pulse-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #65d6a044;border-radius:20px;color:#75dfad;font-size:9px;font-weight:900;letter-spacing:.12em}
+.pulse-tag i{width:6px;height:6px;border-radius:50%;background:#75dfad;box-shadow:0 0 10px #75dfad;animation:pulse 1.5s infinite}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;margin-top:24px;color:#8fa4bf;font-size:9px;font-weight:800;letter-spacing:.1em}
+.progress-meta strong{color:#f0c77e;font-size:12px}
+.progress-track{height:9px;margin-top:9px;border-radius:20px;background:#ffffff12;overflow:hidden}
+.progress-track span{display:block;width:99%;height:100%;border-radius:20px;background:linear-gradient(90deg,#e7a94b,#f0d17b);box-shadow:0 0 15px #e7a94b66;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.interaction-message{min-height:42px;margin:15px 0 17px;color:#c3cee0;font-size:12px;line-height:1.6}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.action-button{min-height:48px;padding:10px 9px;border:1px solid transparent;border-radius:12px;font:800 10px/1.35 inherit;letter-spacing:.025em;cursor:pointer;transition:transform .15s,filter .15s,border-color .15s}
+.action-button:active{transform:scale(.97);filter:brightness(.9)}
+.action-button.secondary{background:#ffffff0b;border-color:#ffffff20;color:#dce6f6}
+.action-button.success{background:#123d35;border-color:#4bc69a55;color:#8de2bd}
+.action-button:disabled{opacity:.55;cursor:default}
+.fine-print{margin:13px 0 0;color:#71839e;font-size:9px;line-height:1.5;text-align:center}
+.case-status.completed{background:#123d353d;border-color:#4bc69a55;color:#8de2bd}
+.case-status.completed .status-dot{background:#63d6a0;box-shadow:0 0 9px #63d6a0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+@media(max-width:370px){.action-grid{grid-template-columns:1fr}.action-button{min-height:45px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
