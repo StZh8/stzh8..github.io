@@ -33,7 +33,7 @@ Il bot usa `sendWidget` (Bot API 10.4) per mostrare il pannello **CENTRO DI COMA
 - `/start` invia il widget; `/widget` ne invia una nuova istanza.
 - `RIMANDA ANCORA` aggiorna il contatore nel widget.
 - `MISSIONE COMPIUTA` richiede una seconda conferma e marca quel widget come completato.
-- Se il client Telegram o l'API non supporta l'invio del widget, il bot ripiega sul messaggio con i pulsanti Mini App e Microsoft Store.
+- Se Telegram rifiuta l'invio del widget via API, il bot ripiega sul messaggio con i pulsanti Mini App e Microsoft Store. La compatibilità di visualizzazione dipende anche dalla versione del client Telegram.
 - I widget sono attualmente inviati in chat private; Telegram protegge automaticamente il loro contenuto da inoltro.
 
 **Limite attuale:** lo stato viene salvato nei dati del singolo messaggio-widget. Non è ancora uno stato globale condiviso tra tutte le notifiche; quindi completare una missione in un widget non interrompe automaticamente i promemoria dei giorni successivi. La Mini App mantiene ancora il proprio stato locale.
