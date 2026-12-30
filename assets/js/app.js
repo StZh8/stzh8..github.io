@@ -3,8 +3,8 @@
   if (tg) {
     tg.ready();
     tg.expand();
-    tg.setHeaderColor?.("#0c1424");
-    tg.setBackgroundColor?.("#090d18");
+    tg.setHeaderColor?.("#050505");
+    tg.setBackgroundColor?.("#050505");
   }
 
   const quips = [
@@ -55,8 +55,8 @@
   }
 
   function render() {
-    const progress = state.completed ? 100 : Math.min(100, 99 + state.delays);
-    if (progressValue) progressValue.textContent = state.completed ? "100%" : progress + "%";
+    const progress = state.completed ? 100 : Math.min(100, 1 + state.delays * 5);
+    if (progressValue) progressValue.textContent = progress + "%";
     if (progressBar) progressBar.style.width = progress + "%";
     if (status) {
       status.classList.toggle("completed", state.completed);
