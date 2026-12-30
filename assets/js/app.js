@@ -1,4 +1,22 @@
 (() => {
+  const intro = document.getElementById("intro-screen");
+  const introPercent = document.getElementById("intro-percent");
+  if (intro) {
+    const started = Date.now();
+    const duration = 1900;
+    const tick = () => {
+      const percent = Math.min(100, Math.floor(((Date.now() - started) / duration) * 100));
+      if (introPercent) introPercent.textContent = String(percent).padStart(2, "0") + "%";
+      if (percent >= 100) {
+        window.setTimeout(() => intro.classList.add("is-hidden"), 180);
+      } else {
+        window.requestAnimationFrame(tick);
+      }
+    };
+    window.requestAnimationFrame(tick);
+    intro.addEventListener("click", () => intro.classList.add("is-hidden"), { once: true });
+  }
+
   const tg = window.Telegram?.WebApp;
   if (tg) {
     tg.ready();
