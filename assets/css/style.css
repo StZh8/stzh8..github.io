@@ -182,3 +182,66 @@ footer{text-align:center;padding:24px 8px 0;color:#888593;font-family:var(--disp
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* Operazione 11-PRO: dossier, agent profile and cinematic states */
+.daily-report,.agent-profile,.classified-card{
+  margin-top:16px;border:1px solid rgba(167,139,250,.20);border-radius:24px;
+  background:linear-gradient(145deg,rgba(167,139,250,.09),transparent 65%),#111116;
+  padding:24px 27px;position:relative;overflow:hidden
+}
+.daily-report:after{content:"TOP SECRET";position:absolute;right:-18px;bottom:15px;transform:rotate(-12deg);font:800 31px var(--display);letter-spacing:.08em;color:rgba(167,139,250,.055)}
+.report-top,.profile-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.report-date{font:700 8px var(--display);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.daily-report h2,.profile-heading h2{margin:17px 0 10px;font:800 clamp(22px,5vw,30px)/1.08 var(--display);letter-spacing:-.055em}
+.daily-report h2 em{font-style:normal;color:var(--purple-bright)}
+.daily-report>p{max-width:510px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.report-signature{margin-top:19px;color:var(--purple-bright);font:800 8px var(--display);letter-spacing:.14em}
+.agent-profile{padding:24px 27px}
+.profile-heading h2{margin:8px 0 0;font-size:23px}
+.rank-chip{max-width:48%;padding:8px 11px;border:1px solid rgba(167,139,250,.30);border-radius:999px;background:rgba(167,139,250,.10);color:var(--purple-bright);font:800 8px var(--display);letter-spacing:.08em;text-align:center}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.profile-stats>div{min-width:0;padding:15px 13px;border-radius:17px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.065)}
+.profile-stats strong{display:block;color:var(--white);font:800 26px var(--display);letter-spacing:-.06em}
+.profile-stats span{display:block;margin-top:5px;color:var(--muted);font:700 7px var(--display);letter-spacing:.09em;line-height:1.5}
+.profile-comment{margin:15px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.classified-card{padding:0}
+.classified-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:21px 25px;border:0;background:transparent;color:var(--white);text-align:left;cursor:pointer}
+.classified-toggle small{display:block;margin-bottom:6px;color:var(--purple-bright);font:800 8px var(--display);letter-spacing:.16em}
+.classified-toggle strong{font:800 12px var(--display);letter-spacing:.10em}
+.classified-toggle b{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:rgba(167,139,250,.13);color:var(--purple-bright);font-size:20px;font-weight:500}
+.classified-content{padding:0 25px 22px;color:var(--muted);font-size:11px;line-height:1.8;animation:panelIn .25s ease}
+.classified-content p{margin:9px 0}
+.classified-content p strong,.classified-content>span{color:var(--purple-bright);font:800 8px var(--display);letter-spacing:.13em}
+.classified-content .classified-quote{padding:13px 15px;border-left:2px solid var(--purple);border-radius:0 12px 12px 0;background:rgba(167,139,250,.07);color:var(--white);font-style:italic}
+.intro-screen{position:fixed;z-index:1000;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#08080B;transition:opacity .55s ease,visibility .55s ease}
+.intro-screen.intro-hidden{opacity:0;visibility:hidden}
+.intro-mark{font:800 56px var(--display);letter-spacing:-.09em;color:var(--white)}
+.intro-mark span{color:var(--purple-bright);font-size:25px;letter-spacing:-.04em}
+.intro-line{width:170px;height:2px;margin:23px 0 17px;border-radius:5px;background:rgba(255,255,255,.10);overflow:hidden}
+.intro-line i{display:block;width:100%;height:100%;background:var(--purple);transform:translateX(-100%);animation:scan 1.15s ease forwards}
+.intro-screen p{margin:0;color:var(--white);font:800 9px var(--display);letter-spacing:.19em}
+.intro-screen small{margin-top:9px;color:var(--muted);font:600 7px var(--display);letter-spacing:.14em}
+.completion-overlay{position:fixed;z-index:999;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,5,8,.94);backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+.completion-overlay.visible{opacity:1;visibility:visible}
+.completion-panel{width:100%;max-width:430px;padding:35px 25px;border:1px solid rgba(167,139,250,.35);border-radius:28px;background:radial-gradient(ellipse at 50% 0,rgba(167,139,250,.18),transparent 55%),#111116;text-align:center;transform:translateY(15px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.completion-overlay.visible .completion-panel{transform:translateY(0) scale(1)}
+.completion-kicker{color:var(--purple-bright);font:800 8px var(--display);letter-spacing:.17em}
+.completion-seal{width:72px;height:72px;display:grid;place-items:center;margin:25px auto 20px;border:2px solid var(--purple);border-radius:50%;color:var(--purple-bright);font:500 38px var(--display);box-shadow:0 0 35px rgba(167,139,250,.20);animation:sealIn .65s .15s both}
+.completion-panel h2{margin:0;font:800 34px/.98 var(--display);letter-spacing:-.07em}
+.completion-panel h2 em{font-style:normal;color:var(--purple-bright)}
+.completion-panel p{margin:18px 0;color:var(--muted);font-size:12px;line-height:1.8}
+.completion-signature{display:block;margin-top:22px;color:var(--purple-bright);font:800 8px var(--display);letter-spacing:.12em}
+@keyframes scan{to{transform:translateX(0)}}
+@keyframes sealIn{from{opacity:0;transform:scale(.55) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){
+ .daily-report,.agent-profile{padding:21px 19px;border-radius:21px}
+ .daily-report h2{font-size:25px}
+ .report-top{align-items:flex-start;flex-direction:column;gap:7px}
+ .profile-stats{gap:7px}
+ .profile-stats>div{padding:12px 9px}
+ .profile-stats strong{font-size:23px}
+ .profile-stats span{font-size:6px}
+ .rank-chip{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.intro-line i{animation:none;transform:none}.completion-seal{animation:none}}
