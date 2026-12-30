@@ -5,7 +5,6 @@ interface Env {
 }
 
 const APP_URL = "https://stzh8.github.io/stzh8..github.io/";
-const PRODUCT_URL = "https://www.microsoft.com/it-it/d/windows-11-pro/dg7gmgf0d8h4";
 
 async function telegram(env: Env, method: string, payload: unknown): Promise<any> {
   const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/" + method, {
@@ -29,7 +28,6 @@ async function sendMissionMessage(env: Env, chatId: number) {
     parse_mode: "HTML",
     reply_markup: { inline_keyboard: [
       [{ text: "🕵️ APRI LA MISSIONE INTERATTIVA", web_app: { url: APP_URL } }],
-      [{ text: "🛒 BASTA RINVII — ACQUISTA", url: PRODUCT_URL }],
     ] },
   });
 }
@@ -55,7 +53,7 @@ export default {
       } else if (/^\/(help|aiuto)(?:@[A-Za-z0-9_]+)?$/i.test(text.trim())) {
         await telegram(env, "sendMessage", {
           chat_id: chatId,
-          text: "📁 <b>Ufficio informazioni</b>\n\n/start — apre il dossier della missione.\n/help — mostra queste informazioni.\n\nPer acquistare Windows 11 Pro, usa il pulsante qui sotto.",
+          text: "📁 <b>Ufficio informazioni</b>\n\n/start — apre il dossier della missione.\n/help — mostra queste informazioni.\n\nApri il dossier per consultare lo stato della missione.",
           parse_mode: "HTML",
         });
       }
