@@ -12,6 +12,8 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+  <div class="intro-screen" id="intro-screen" aria-hidden="true"><div class="intro-mark">11<span>-PRO</span></div><div class="intro-line"><i></i></div><p>ACCESSO AL DOSSIER RISERVATO</p><small>IDENTITÀ VERIFICATA · OWNER GOD MODE</small></div>
+  <div class="completion-overlay" id="completion-overlay" aria-hidden="true"><div class="completion-panel"><span class="completion-kicker">VERIFICA DELLA MISSIONE</span><div class="completion-seal">✓</div><h2>MISSIONE<br><em>COMPLETATA</em></h2><p>L’agente ha mantenuto la promessa.<br>Il sistema non riesce ancora a crederci.</p><span class="completion-signature">APPROVATO DA OWNER · GOD MODE</span></div></div>
   <main class="app">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Operazione Windows">W<span>11</span></a>
@@ -30,6 +32,8 @@
       <p class="subtitle">Una decisione semplice. Un rinvio diventato un'abitudine.</p>
       <div class="case-status"><span class="status-dot"></span> MISSIONE NON ANCORA COMPIUTA</div>
     </section>
+
+    <section class="daily-report" aria-live="polite"><div class="report-top"><span class="eyebrow">RAPPORTO RISERVATO · UNITÀ ANTI-PROCRASTINAZIONE</span><span class="report-date" id="report-date"></span></div><h2>AGENTE, ABBIAMO<br><em>UN AGGIORNAMENTO.</em></h2><p id="daily-report-text">La direzione ha controllato la pratica. La promessa fatta all’Owner risulta ancora in sospeso.</p><div class="report-signature">CLASSIFICAZIONE: CONFIDENZIALE</div></section>
 
     <section class="quote-card" aria-live="polite">
       <div class="quote-icon">“</div>
@@ -69,6 +73,10 @@
       </div>
       <p class="fine-print">Le tue decisioni vengono conservate su questo dispositivo.</p>
     </section>
+
+    <section class="agent-profile"><div class="profile-heading"><div><span class="eyebrow">ARCHIVIO PERSONALE</span><h2>Profilo dell’agente</h2></div><span class="rank-chip" id="agent-rank">RECLUTA</span></div><div class="profile-stats"><div><strong id="delay-count">0</strong><span>RINVII REGISTRATI</span></div><div><strong id="service-days">1</strong><span>GIORNI DI SERVIZIO</span></div><div><strong id="agent-level">I</strong><span>LIVELLO</span></div></div><p class="profile-comment" id="profile-comment">Una carriera promettente. Nel rinviare.</p></section>
+
+    <section class="classified-card"><button class="classified-toggle" id="classified-toggle" type="button" aria-expanded="false"><span><small>ACCESSO LIMITATO</small><strong>DOSSIER CLASSIFICATO</strong></span><b id="classified-symbol">＋</b></button><div class="classified-content" id="classified-content" hidden><p><strong>NOTA DELLA DIREZIONE</strong></p><p>Owner dispone di GOD MODE. L’agente conserva il diritto di protestare, alzare gli occhi al cielo e ricordare che ha anche altro da fare.</p><p class="classified-quote" id="classified-quip">«Owner, ho detto che lo compro. Non serve aprire un’indagine internazionale.»</p><span>STATO: OSSERVAZIONE CONTINUA</span></div></section>
 
     <section class="bottom-note">
       <span class="tiny-label">NOTA RISERVATA</span>
