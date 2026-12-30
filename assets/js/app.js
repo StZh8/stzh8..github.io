@@ -1,98 +1,86 @@
 (() => {
   const tg = window.Telegram?.WebApp;
-  if (tg) {
-    tg.ready();
-    tg.expand();
-    tg.setHeaderColor?.("#000000");
-    tg.setBackgroundColor?.("#000000");
-  }
-
+  if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.("#000000"); tg.setBackgroundColor?.("#000000"); }
+  const $ = id => document.getElementById(id);
   const quips = [
     "Gli esperti confermano: rimandare l'acquisto non installa Windows da solo.",
-    "Ultim'ora: Windows 11 Pro è ancora disponibile. Anche la tua capacità di rimandare.",
-    "Non vogliamo metterti fretta. Però sono passati abbastanza caffè.",
-    "La pratica è sulla scrivania da un po'. La scrivania chiede aggiornamenti.",
-    "Un piccolo clic per te, un grande passo per la produttività. O almeno per questa storia.",
-    "Il reparto pazienza comunica: nessuna novità. Il reparto ironia è operativo.",
-    "Puoi continuare a pensarci. Oppure risolvere la questione in meno tempo di una pausa caffè.",
-    "Windows 11 Pro non busserà alla porta. Abbiamo controllato.",
-    "Il mistero del secolo: perché è ancora da comprare? La soluzione è sorprendentemente semplice.",
-    "Non è un ultimatum. È un promemoria con una certa personalità.",
-    "La procrastinazione è un'arte. Ma oggi potresti dedicarti a un hobby diverso.",
-    "Il tuo futuro Windows ti manda un saluto. E un link."
+    "Ultim'ora: Windows 11 Pro è ancora disponibile. Anche le scuse dell'agente.",
+    "Owner, l'agente ha chiesto una proroga. La richiesta è stata archiviata con un sospiro.",
+    "La promessa fatta all'Owner risulta ancora in sospeso. La direzione è stata informata.",
+    "Un piccolo clic per l'agente. Un grande sollievo per l'Owner.",
+    "L'agente sostiene di avere tutto sotto controllo. Il dossier racconta un'altra storia.",
+    "Il reparto pazienza comunica: siamo ancora in attesa. Il reparto ironia è operativo.",
+    "Windows 11 Pro non busserà alla porta. L'agente dovrà fare il primo passo."
   ];
   const reactions = [
-    "Richiesta di rinvio approvata. Il reparto delusione è stato informato.",
-    "Un altro rinvio? La tua costanza merita un riconoscimento. Non questo, però.",
-    "Il calendario ha chiesto di essere escluso da questa conversazione.",
-    "Operazione posticipata. La sorpresa è che siamo sorpresi.",
-    "Annotato: l'agente continua a negoziare con un pulsante."
+    "Rinvio approvato. L'agente desidera far sapere che ha anche una vita.",
+    "Owner, anche oggi? La direzione ha già capito. Purtroppo.",
+    "Un altro rinvio. L'agente ha appena inventato una nuova categoria di domani.",
+    "Richiesta registrata. L'agente manda all'Owner un saluto poco convinto.",
+    "Il God Mode non accelera il bonifico. L'agente ci tiene a precisarlo."
   ];
-  const dayNumber = Math.floor(Date.now() / 86400000);
-  const quip = document.getElementById("daily-quip");
-  if (quip) quip.textContent = quips[dayNumber % quips.length];
-
-  const buy = document.getElementById("buy");
-  buy?.addEventListener("click", () => tg?.HapticFeedback?.impactOccurred("light"));
-
-  const status = document.querySelector(".case-status");
-  const statusText = status?.lastChild;
-  const progressValue = document.getElementById("progress-value");
-  const progressBar = document.getElementById("progress-bar");
-  const message = document.getElementById("interaction-message");
-  const deferButton = document.getElementById("defer-button");
-  const completeButton = document.getElementById("complete-button");
-  const storageKey = "windows11pro-mission-v1";
-  let state = { delays: 0, completed: false };
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (saved && typeof saved.delays === "number") state = { ...state, ...saved };
-  } catch (_) {}
-
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {}
+  const dailyReports = [
+    "La direzione ha controllato la pratica. La promessa fatta all’Owner risulta ancora in sospeso.",
+    "L’agente è operativo. L’acquisto promesso all’Owner, invece, è ancora in fase teorica.",
+    "Il comitato ha esaminato le giustificazioni. Nessuna è stata ritenuta sufficientemente creativa da cambiare lo stato della missione.",
+    "La direzione conferma: l’agente ricorda perfettamente la promessa. Vorrebbe solo che l’Owner smettesse di ricordargliela.",
+    "Nuovo aggiornamento: la pazienza dell’agente è sotto pressione. La missione resta aperta."
+  ];
+  const classifiedQuips = [
+    "«Owner, ho detto che lo compro. Non serve aprire un'indagine internazionale.»",
+    "«Il suo God Mode non accelera il mio bonifico. E ora mi lasci lavorare.»",
+    "«Sono la direttrice, non il suo reparto acquisti personale. ...Va bene, ho capito.»",
+    "«Owner, se controlla il dossier un'altra volta, le mando una fattura per lo stress.»"
+  ];
+  const day = Math.floor(Date.now()/86400000);
+  $("daily-quip").textContent = quips[day % quips.length];
+  $("daily-report-text").textContent = dailyReports[day % dailyReports.length];
+  $("classified-quip").textContent = classifiedQuips[day % classifiedQuips.length];
+  $("report-date").textContent = new Intl.DateTimeFormat("it-IT",{day:"2-digit",month:"long",year:"numeric"}).format(new Date());
+  $("buy")?.addEventListener("click",()=>tg?.HapticFeedback?.impactOccurred("light"));
+  const storageKey="windows11pro-mission-v1";
+  let state={delays:0,completed:false,firstSeen:new Date().toISOString().slice(0,10)};
+  try { const saved=JSON.parse(localStorage.getItem(storageKey)||"null"); if(saved&&typeof saved.delays==="number") state={...state,...saved}; } catch(_){}
+  if(!state.firstSeen) state.firstSeen=new Date().toISOString().slice(0,10);
+  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(_){}};
+  const rankFor=n=>n>=20?["DIRETTRICE DEL RINVIO","V"]:n>=12?["LEGGENDA DELLA PROCRASTINAZIONE","IV"]:n>=7?["MAESTRA DELLE SCUSE","III"]:n>=3?["SPECIALISTA DEL RINVIO","II"]:["RECLUTA","I"];
+  function render(){
+    const progress=state.completed?100:Math.min(100,1+state.delays*5);
+    $("progress-value").textContent=progress+"%"; $("progress-bar").style.width=progress+"%";
+    const status=document.querySelector(".case-status");
+    status.classList.toggle("completed",state.completed);
+    status.innerHTML='<span class="status-dot"></span> '+(state.completed?"MISSIONE COMPLETATA":"MISSIONE NON ANCORA COMPIUTA");
+    $("interaction-message").textContent=state.completed?"L’agente ha mantenuto la promessa all’Owner. Evento raro, registrato negli archivi.":state.delays?"Rinvii registrati: "+state.delays+". L’Owner ha accesso al dossier. L’agente ha accesso alle proprie opinioni.":"Agente, la situazione è stabile. Purtroppo.";
+    $("defer-button").disabled=state.completed; $("complete-button").disabled=state.completed;
+    if(state.completed) $("complete-button").textContent="OPERAZIONE CHIUSA";
+    $("delay-count").textContent=state.delays;
+    const start=new Date(state.firstSeen+"T00:00:00"); const days=Math.max(1,Math.floor((new Date()-start)/86400000)+1);
+    $("service-days").textContent=days;
+    const [rank,level]=rankFor(state.delays); $("agent-rank").textContent=rank; $("agent-level").textContent=level;
+    $("profile-comment").textContent=state.delays>=12?"Una carriera straordinaria. La missione, invece, è ancora lì.":state.delays>=5?"L’agente ha sviluppato una competenza specialistica nel rinvio.":"Una carriera promettente. Nel rinviare.";
   }
-
-  function render() {
-    const progress = state.completed ? 100 : Math.min(100, 1 + state.delays * 5);
-    if (progressValue) progressValue.textContent = progress + "%";
-    if (progressBar) progressBar.style.width = progress + "%";
-    if (status) {
-      status.classList.toggle("completed", state.completed);
-      status.innerHTML = state.completed
-        ? '<span class="status-dot"></span> MISSIONE COMPLETATA'
-        : '<span class="status-dot"></span> MISSIONE NON ANCORA COMPIUTA';
-    }
-    if (message) {
-      message.textContent = state.completed
-        ? "Operazione conclusa su questo dispositivo. L'agente può finalmente tornare alla vita civile."
-        : state.delays
-          ? "Rinvii registrati: " + state.delays + ". La direzione ha smesso di fingere stupore."
-          : "Agente, la situazione è stabile. Purtroppo.";
-    }
-    if (deferButton) deferButton.disabled = state.completed;
-    if (completeButton) completeButton.disabled = state.completed;
-    if (completeButton && state.completed) completeButton.textContent = "🏆 OPERAZIONE CHIUSA";
-  }
-
-  deferButton?.addEventListener("click", () => {
-    if (state.completed) return;
-    state.delays += 1;
-    save();
-    render();
-    if (message) message.textContent = reactions[(state.delays - 1) % reactions.length];
+  $("defer-button").addEventListener("click",()=>{
+    if(state.completed)return; state.delays++;save();render();
+    $("interaction-message").textContent=reactions[(state.delays-1)%reactions.length];
     tg?.HapticFeedback?.notificationOccurred("warning");
   });
-
-  completeButton?.addEventListener("click", () => {
-    if (state.completed) return;
-    if (!window.confirm("Confermi che Windows 11 Pro è stato acquistato? Il reparto festeggiamenti è pronto.")) return;
-    state.completed = true;
-    save();
-    render();
-    tg?.HapticFeedback?.notificationOccurred("success");
+  $("complete-button").addEventListener("click",()=>{
+    if(state.completed)return;
+    if(!window.confirm("Confermi che Windows 11 Pro è stato acquistato per l’Owner? La direzione attende una risposta."))return;
+    state.completed=true;save();render();tg?.HapticFeedback?.notificationOccurred("success");
+    $("completion-overlay").classList.add("visible");
+    setTimeout(()=>$("completion-overlay").classList.remove("visible"),5200);
   });
-
+  $("classified-toggle").addEventListener("click",()=>{
+    const panel=$("classified-content"),open=panel.hidden;panel.hidden=!open;
+    $("classified-toggle").setAttribute("aria-expanded",String(open));$("classified-symbol").textContent=open?"−":"＋";
+    tg?.HapticFeedback?.selectionChanged();
+  });
   render();
+  const intro=$("intro-screen");
+  if(!sessionStorage.getItem("w11-intro-seen")) {
+    sessionStorage.setItem("w11-intro-seen","1");
+    setTimeout(()=>intro.classList.add("intro-hidden"),1900);
+    setTimeout(()=>intro.remove(),2600);
+  } else intro.remove();
 })();
